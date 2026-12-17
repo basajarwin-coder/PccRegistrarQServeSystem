@@ -1,0 +1,87 @@
+/* ================= REPORTS PAGE ================= */
+body.reports-page{
+  margin:0;min-height:100vh;color:#0c2a5b;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background-color:#eaf5ff;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(219,239,255,.38) 45%,rgba(37,99,235,.48) 100%),
+    var(--bgimg, none);
+  background-size:cover,cover;background-position:center,center;
+  background-repeat:no-repeat,no-repeat;background-attachment:fixed,fixed;
+}
+body.reports-page .rwrap{max-width:1280px;margin:0 auto;padding:16px 18px 36px}
+body.reports-page .hdr{margin-bottom:14px}
+
+/* filter bar */
+body.reports-page .rfilter{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(211,229,249,.95);border-radius:18px;padding:14px 18px;margin-bottom:14px;
+  box-shadow:0 10px 26px rgba(12,42,91,.12);
+}
+body.reports-page .rfilter-fields{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+body.reports-page .rf-field{display:flex;flex-direction:column;gap:5px}
+body.reports-page .rf-field span{
+  color:#1d4ed8;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+}
+body.reports-page .rf-field .txt{
+  height:42px;padding:0 12px;border-radius:11px;border:2px solid #cfe2f8;background:#f5faff;
+  font:inherit;font-size:.92rem;font-weight:700;color:#06214f;box-shadow:none;
+}
+body.reports-page .rf-field .txt:focus{border-color:#0ea5e9;background:#fff;box-shadow:0 0 0 3px rgba(14,165,233,.2)}
+body.reports-page .rfilter-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* 8 stat cards */
+body.reports-page .rstats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px;
+}
+body.reports-page .rstat{
+  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(211,229,249,.95);border-bottom:4px solid #2563eb;border-radius:16px;
+  padding:14px 12px;text-align:center;box-shadow:0 8px 22px rgba(12,42,91,.12);
+}
+body.reports-page .rstat b{
+  display:block;font-size:clamp(1.45rem,2.6vw,2rem);font-weight:900;color:#0a2f7a;line-height:1.1;
+  font-variant-numeric:tabular-nums;
+}
+body.reports-page .rstat span{
+  display:block;margin-top:4px;color:#5b7191;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+}
+
+/* two-column tables + busiest hours */
+body.reports-page .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+body.reports-page .rcard{
+  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(211,229,249,.95);border-top:5px solid #2563eb;border-radius:18px;
+  padding:18px;box-shadow:0 12px 28px rgba(12,42,91,.14);min-width:0;
+}
+body.reports-page .rtitle{
+  display:flex;align-items:center;gap:10px;margin:0 0 12px;color:#0a2f7a;font-size:1.08rem;font-weight:900;
+}
+body.reports-page .rtitle .ic{color:#2563eb}
+body.reports-page .rtable-wrap{overflow-x:auto}
+body.reports-page table{width:100%;border-collapse:collapse;margin:0}
+body.reports-page th{
+  text-align:left;padding:9px 10px;color:#1d4ed8;font-size:.72rem;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;background:#f0f7ff;border-bottom:2px solid #d3e5f9;
+}
+body.reports-page td{padding:11px 10px;border-bottom:1px solid #e3eefb;font-weight:600;color:#0c2a5b}
+body.reports-page tr:last-child td{border-bottom:0}
+body.reports-page tr:hover td{background:#f5faff}
+
+/* busiest hours bars */
+body.reports-page .barrow{display:grid;grid-template-columns:64px 1fr 40px;align-items:center;gap:12px;margin:8px 0}
+body.reports-page .barrow span{color:#27476f;font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums}
+body.reports-page .barrow .bartrack{height:18px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+body.reports-page .barrow .bar{
+  height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#2563eb);box-shadow:none;transition:width .4s;
+}
+body.reports-page .barrow b{text-align:right;color:#0a2f7a;font-weight:900;font-variant-numeric:tabular-nums}
+
+@media (max-width:960px){
+  body.reports-page .rgrid{grid-template-columns:1fr}
+  body.reports-page .rstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  body.reports-page .rwrap{padding:12px 12px 28px}
+}

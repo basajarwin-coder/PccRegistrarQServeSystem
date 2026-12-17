@@ -1,0 +1,163 @@
+/* ================= NUMBER CARDS PAGE (cards.php) ================= */
+body.cards-page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.cards-page{
+  margin:0;min-height:100vh;color:#0c2a5b;font-family:"Segoe UI",system-ui,Arial,sans-serif;
+  background:linear-gradient(180deg,#eaf5ff,#cfe3fb);background-attachment:fixed;
+}
+body.cards-page .tools{max-width:1100px;margin:0 auto;padding:18px 18px 6px}
+
+/* header */
+body.cards-page .bar{
+  height:auto;min-height:0;
+  display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;
+  background:rgba(255,255,255,.96);border:1px solid rgba(211,229,249,.95);border-left:6px solid #2563eb;
+  border-radius:18px;padding:16px 22px;box-shadow:0 10px 28px rgba(12,42,91,.12);
+}
+body.cards-page .bar .l{
+  display:flex;align-items:center;gap:16px;min-width:0;flex:1 1 280px;
+}
+body.cards-page .bar-logo{
+  width:60px;height:60px;flex:0 0 60px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+body.cards-page .bar-logo img{
+  max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;
+  filter:drop-shadow(0 2px 4px rgba(12,42,91,.18));
+}
+body.cards-page .bar-logo.fb{
+  width:56px;height:56px;flex:0 0 56px;border-radius:14px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#38bdf8,#2563eb);box-shadow:0 6px 14px rgba(37,99,235,.25);
+}
+body.cards-page .bar-text{
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;
+}
+body.cards-page .bar h1{
+  margin:0;font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:800;letter-spacing:-.01em;color:#0c2a5b;line-height:1.1;
+}
+body.cards-page .bar .pill{
+  display:inline-flex;align-items:center;margin:0;padding:4px 12px;border-radius:999px;color:#1d4ed8;
+  font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  background:#eff6ff;border:1px solid #bfdbfe;line-height:1.2;
+}
+body.cards-page .stat{
+  flex:0 0 auto;min-width:160px;padding:12px 20px;border-radius:14px;text-align:center;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:linear-gradient(135deg,#1e3a8a,#1d4ed8);box-shadow:0 6px 16px rgba(15,41,74,.2);
+}
+body.cards-page .stat b{display:block;font-size:1.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+body.cards-page .stat span{
+  display:block;margin:0;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:#dbeafe;text-shadow:none;white-space:nowrap;
+}
+@media (max-width:640px){
+  body.cards-page .bar{padding:14px 16px;gap:14px}
+  body.cards-page .bar .l{gap:12px;flex:1 1 100%}
+  body.cards-page .bar-logo,body.cards-page .bar-logo.fb{width:48px;height:48px;flex:0 0 48px}
+  body.cards-page .stat{
+    width:100%;flex-direction:row;justify-content:space-between;padding:10px 16px;
+  }
+}
+
+/* options panel */
+body.cards-page .opts{margin-top:14px;background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 10px 28px rgba(12,42,91,.14);border:1px solid #d3e5f9}
+body.cards-page .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-items:start}
+body.cards-page .grid + .grid{margin-top:14px}
+body.cards-page .lab{display:block;margin-bottom:6px;color:#1d4ed8;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+body.cards-page .in{width:100%;height:44px;padding:0 14px;border-radius:12px;border:2px solid #cfe2f8;background:#f5faff;
+  font:inherit;font-size:.95rem;font-weight:700;color:#06214f;outline:none;text-align:left;box-shadow:none}
+body.cards-page .in:focus{border-color:#0ea5e9;background:#fff;box-shadow:0 0 0 4px rgba(14,165,233,.2)}
+body.cards-page .range{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+body.cards-page .range .in{text-align:center}
+body.cards-page .range span{font-weight:800;color:#5b7191}
+body.cards-page .row2{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 20px;align-items:start}
+body.cards-page .words-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}
+@media (max-width:820px){
+  body.cards-page .grid,body.cards-page .row2,body.cards-page .words-grid{grid-template-columns:1fr}
+}
+
+/* segmented choices (card size, paper size, word size) */
+body.cards-page .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+body.cards-page .sizes input{position:absolute;opacity:0;pointer-events:none}
+body.cards-page .sizes label{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:8px 8px;border-radius:12px;border:2px solid #cfe2f8;background:#f5faff;text-align:center;cursor:pointer;transition:.15s}
+body.cards-page .sizes label b{display:block;font-size:.9rem;color:#0a2f7a;line-height:1.15}
+body.cards-page .sizes label small{display:block;margin-top:2px;color:#5b7191;font-size:.72rem;font-weight:700;line-height:1.1}
+body.cards-page .sizes input:checked + label{border-color:#2563eb;background:#dbeafe;box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+
+/* toggles */
+body.cards-page .tg{display:flex;flex-wrap:wrap;gap:10px}
+body.cards-page .tg label{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;border:2px solid #cfe2f8;
+  background:#f5faff;font-size:.86rem;font-weight:800;color:#27476f;cursor:pointer}
+body.cards-page .tg input{accent-color:#2563eb;width:17px;height:17px;margin:0}
+body.cards-page .tg label:has(input:checked){border-color:#2563eb;background:#dbeafe;color:#0a2f7a}
+
+/* buttons */
+body.cards-page .chips{margin-top:16px;padding-top:14px;border-top:1px solid #e2eefb;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body.cards-page .chips .t{margin-right:4px;color:#5b7191;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+body.cards-page .chip{border:0;padding:8px 14px;border-radius:99px;background:#e0f2fe;color:#0369a1;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
+body.cards-page .chip:hover{background:#bae6fd}
+body.cards-page .act{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+body.cards-page .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border:0;border-radius:12px;
+  font:inherit;font-size:.95rem;font-weight:800;color:#fff;text-decoration:none;cursor:pointer;text-shadow:none;
+  background:linear-gradient(180deg,#3b82f6,#2563eb);box-shadow:0 4px 0 #1e40af,0 8px 14px rgba(37,99,235,.22);transition:transform .1s,box-shadow .1s}
+body.cards-page .btn:active{transform:translateY(4px);box-shadow:0 0 0 #1e40af,0 3px 6px rgba(37,99,235,.25)}
+body.cards-page .btn.print{background:linear-gradient(180deg,#38bdf8,#0ea5e9);box-shadow:0 4px 0 #0369a1,0 8px 14px rgba(14,165,233,.25)}
+body.cards-page .btn.print:active{box-shadow:0 0 0 #0369a1,0 3px 6px rgba(14,165,233,.25)}
+body.cards-page .btn.ghost{color:#0c2a5b;background:#fff;border:1px solid #cbdcf2;box-shadow:0 4px 0 #c5d9f2,0 8px 14px rgba(12,42,91,.1)}
+body.cards-page .btn.ghost:active{box-shadow:0 0 0 #c5d9f2}
+body.cards-page .hint{margin:12px 0 0;color:#5b7191;font-size:.82rem;font-weight:600}
+
+/* ---------- sheets (uniform single cut-lines, exact paper size) ---------- */
+body.cards-page .sheets{display:flex;flex-direction:column;align-items:center;gap:20px;padding:18px 0 50px;overflow-x:auto}
+body.cards-page .sheet{
+  width:var(--pw, 210mm);height:var(--ph, 297mm);flex:none;background:#fff;padding:7mm;display:grid;
+  grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);
+  gap:0;box-shadow:0 14px 40px rgba(12,42,91,.24);
+}
+body.cards-page .card{
+  position:relative;border:.25mm dashed #64748b;margin:-.125mm 0 0 -.125mm;
+  border-radius:0;padding:0;display:flex;flex-direction:column;overflow:hidden;min-width:0;min-height:0;background:#fff;box-shadow:none;
+}
+body.cards-page .band{
+  display:flex;align-items:center;justify-content:center;gap:2mm;background:#1d4ed8;color:#fff;
+  font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.15;
+}
+body.cards-page .band img{width:auto;display:block;flex:none}
+body.cards-page .mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1mm}
+body.cards-page .lbl{text-transform:uppercase;letter-spacing:.18em;font-weight:700;color:#5b7191;text-align:center}
+body.cards-page .no{font-weight:900;line-height:1;color:#0a2f7a;font-variant-numeric:tabular-nums}
+body.cards-page .note{
+  text-align:center;color:#27476f;font-weight:600;line-height:1.22;border-top:.25mm dashed #94a3b8;
+  word-break:break-word;
+}
+
+/* card sizes + scalable word size (--ts) */
+body.cards-page .s .band{padding:1.5mm 1.5mm;font-size:calc(6.2pt * var(--ts, 1))}
+body.cards-page .s .band img{height:5.5mm}
+body.cards-page .s .lbl{font-size:calc(5.6pt * var(--ts, 1))}
+body.cards-page .s .no{font-size:36pt;margin-top:.8mm}
+body.cards-page .s .note{padding:1.3mm 2mm;font-size:calc(5.5pt * var(--ts, 1))}
+
+body.cards-page .m .band{padding:2.2mm 2mm;font-size:calc(8.2pt * var(--ts, 1))}
+body.cards-page .m .band img{height:8.5mm}
+body.cards-page .m .lbl{font-size:calc(7.2pt * var(--ts, 1))}
+body.cards-page .m .no{font-size:58pt;margin-top:1.5mm}
+body.cards-page .m .note{padding:2mm 3mm;font-size:calc(7.6pt * var(--ts, 1))}
+
+body.cards-page .l .band{padding:3.2mm 3mm;font-size:calc(11.2pt * var(--ts, 1))}
+body.cards-page .l .band img{height:13mm}
+body.cards-page .l .lbl{font-size:calc(10pt * var(--ts, 1))}
+body.cards-page .l .no{font-size:108pt;margin-top:2.5mm}
+body.cards-page .l .note{padding:3.2mm 5mm;font-size:calc(11.2pt * var(--ts, 1))}
+
+/* ink saver */
+body.cards-page .bw .band{background:#fff;color:#000;border-bottom:.35mm solid #000}
+body.cards-page .bw .no,body.cards-page .bw .lbl,body.cards-page .bw .note{color:#000}
+
+@media screen and (max-width:900px){body.cards-page .sheet{zoom:.62}}
+
+@media print{
+  body.cards-page{background:#fff}
+  body.cards-page .tools{display:none}
+  body.cards-page .sheets{display:block;padding:0;overflow:visible}
+  body.cards-page .sheet{margin:0;box-shadow:none;break-after:page;page-break-after:always;zoom:1}
+  body.cards-page .sheet:last-child{break-after:auto;page-break-after:auto}
+}

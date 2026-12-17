@@ -370,8 +370,8 @@ body.school-bg .big{
 html body.tv.school-bg .win,
 html body.tv.school-bg .tv-foot{
   background:var(--glass-bg);
-  backdrop-filter:blur(var(--glass-blur)) saturate(140%);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
   border-color:var(--glass-line);
   box-shadow:0 1.2vh 3.4vh rgba(12,42,91,.28),inset 0 1px 0 rgba(255,255,255,.7);
 }

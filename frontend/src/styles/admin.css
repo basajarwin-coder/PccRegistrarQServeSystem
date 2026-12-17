@@ -151,6 +151,9 @@ body.admin-bg .pwform{
   background:#fff;border:1px solid #cfe2f8;box-shadow:0 16px 40px rgba(12,42,91,.35);
 }
 body.admin-bg .pwform .mini{flex:1;height:40px}
+body.admin-bg .pw-wrap{position:relative;display:flex;align-items:center;flex:1;min-width:0}
+body.admin-bg .pw-wrap .mini{width:100%;padding-right:38px}
+body.admin-bg .pw-wrap .pw-eye{position:absolute;right:6px}
 
 /* ---------- add user ---------- */
 body.admin-bg .addgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}

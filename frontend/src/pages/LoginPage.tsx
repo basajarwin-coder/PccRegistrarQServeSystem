@@ -11,6 +11,7 @@ export function LoginPage() {
   const navigate = useNavigate()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [showPw, setShowPw] = useState(false)
   const [error, setError] = useState('')
 
   const submit = async (event: FormEvent) => {
@@ -70,13 +71,22 @@ export function LoginPage() {
           <label className="field">
             <Icon name="lock" size={18} />
             <input
-              type="password"
+              type={showPw ? 'text' : 'password'}
               value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="Password"
               autoComplete="current-password"
               required
             />
+            <button
+              type="button"
+              className="pw-eye"
+              onClick={() => setShowPw(v => !v)}
+              aria-label={showPw ? 'Hide password' : 'Show password'}
+              title={showPw ? 'Hide password' : 'Show password'}
+            >
+              <Icon name={showPw ? 'eyeOff' : 'eye'} size={18} />
+            </button>
           </label>
 
           {error && <div className="login-err">{error}</div>}

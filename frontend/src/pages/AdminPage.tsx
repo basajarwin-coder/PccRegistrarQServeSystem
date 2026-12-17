@@ -36,12 +36,14 @@ export function AdminPage() {
   // Add-user form state
   const [newUser, setNewUser] = useState('')
   const [newPw, setNewPw] = useState('')
+  const [showNewPw, setShowNewPw] = useState(false)
   const [newRole, setNewRole] = useState<'staff' | 'admin'>('staff')
   const [newWinId, setNewWinId] = useState<string>('')
 
   // Per-row edit states
   const [assignDraft, setAssignDraft] = useState<Record<number, string>>({})
   const [pwDraft, setPwDraft] = useState<Record<number, string>>({})
+  const [showRowPw, setShowRowPw] = useState<Record<number, boolean>>({})
   const [winNameDraft, setWinNameDraft] = useState<Record<number, string>>({})
   const [confirmState, setConfirmState] = useState<{
     title: string
@@ -374,14 +376,24 @@ export function AdminPage() {
                         <Icon name="key" size={16} /> Password
                       </summary>
                       <form className="inl pwform" onSubmit={e => handleSetPassword(e, x.id)}>
-                        <input
-                          className="mini"
-                          type="password"
-                          placeholder="New password (min 6)"
-                          value={pwDraft[x.id] || ''}
-                          onChange={e => setPwDraft(prev => ({ ...prev, [x.id]: e.target.value }))}
-                          required
-                        />
+                        <div className="pw-wrap">
+                          <input
+                            className="mini"
+                            type={showRowPw[x.id] ? 'text' : 'password'}
+                            placeholder="New password (min 6)"
+                            value={pwDraft[x.id] || ''}
+                            onChange={e => setPwDraft(prev => ({ ...prev, [x.id]: e.target.value }))}
+                            required
+                          />
+                          <button
+                            type="button"
+                            className="pw-eye"
+                            onClick={() => setShowRowPw(prev => ({ ...prev, [x.id]: !prev[x.id] }))}
+                            aria-label={showRowPw[x.id] ? 'Hide password' : 'Show password'}
+                          >
+                            <Icon name={showRowPw[x.id] ? 'eyeOff' : 'eye'} size={16} />
+                          </button>
+                        </div>
                         <button className="btn sm" type="submit">
                           Save
                         </button>
@@ -410,14 +422,24 @@ export function AdminPage() {
                 onChange={e => setNewUser(e.target.value)}
                 required
               />
-              <input
-                className="mini"
-                type="password"
-                placeholder="Password (min 6)"
-                value={newPw}
-                onChange={e => setNewPw(e.target.value)}
-                required
-              />
+              <div className="pw-wrap">
+                <input
+                  className="mini"
+                  type={showNewPw ? 'text' : 'password'}
+                  placeholder="Password (min 6)"
+                  value={newPw}
+                  onChange={e => setNewPw(e.target.value)}
+                  required
+                />
+                <button
+                  type="button"
+                  className="pw-eye"
+                  onClick={() => setShowNewPw(v => !v)}
+                  aria-label={showNewPw ? 'Hide password' : 'Show password'}
+                >
+                  <Icon name={showNewPw ? 'eyeOff' : 'eye'} size={16} />
+                </button>
+              </div>
               <select className="mini" value={newRole} onChange={e => setNewRole(e.target.value as 'staff' | 'admin')}>
                 <option value="staff">Staff</option>
                 <option value="admin">Admin</option>
